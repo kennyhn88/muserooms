@@ -25,7 +25,7 @@ MuseRoomsは、画面付きのスマートスピーカーをMuseのスマート�
 | Muse専用の機械にする | [キオスクにする](https://github.com/muserooms/echo/blob/main/docs/ja/kiosk.md) |
 | 新しいバージョンにする | [アップデートする](https://github.com/muserooms/echo/blob/main/docs/ja/update.md) |
 
-Android 11以降がもう動いていて、アプリだけを入れたいときは、[GitHub Releases](https://github.com/muserooms/android/releases)の署名済みのAPKを使い、[install.md](install.md)の手順で入れてください。今いちばん調整しているのは、960×480の画面です。LineageOS 18.1を入れた、Echo Show 5の第1世代で確かめています。
+Android 10（API 29）以降が動いていて、アプリだけを入れたいときは、[GitHub Releases](https://github.com/kennyhn88/muserooms/releases)の署名済みAPKを使い、[install.md](install.md)の手順で入れてください。このブランチには簡体字中国語の画面表示があり、Huawei Xiaojinglingの横向き2000×1200画面を対象にしています。MuseRoomsはAndroidが報告する画面サイズを読み取ります。表示モードは端末のシステム設定で指定してください。アプリからは変更しません。
 
 ## できること
 

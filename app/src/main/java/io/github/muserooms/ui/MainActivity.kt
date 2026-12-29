@@ -551,7 +551,7 @@ class MainActivity : Activity() {
             chromeRight -> room.cornerLuma(geo.designW - 380, 0, geo.designW, 180, geo.designW, geo.designH)
             else -> room.cornerLuma(spaceW = geo.designW, spaceH = geo.designH)
         } ?: return setChromeInk(dark = false)
-        // Deep ink only on a really bright wall (like the empty white room); white reads well elsewhere.
+        // Deep ink only on bright imagery; white reads well in darker areas.
         setChromeInk(dark = chromeInkDark(luma, fresh, darkInk))
     }
     private var inkSceneKey = Long.MIN_VALUE
@@ -1207,9 +1207,21 @@ new MutationObserver(sweep).observe(document,{childList:true,subtree:true});
     }
 
     private fun applyImmersiveFullscreen() {
-        window.insetsController?.let { ctrl ->
-            ctrl.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
-            ctrl.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.insetsController?.let { ctrl ->
+                ctrl.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
+                ctrl.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = (
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                    View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_FULLSCREEN
+                )
         }
     }
 
@@ -1302,7 +1314,7 @@ new MutationObserver(sweep).observe(document,{childList:true,subtree:true});
         // One window for the talk card and the call's card, under both layers' contents: it follows
         // whichever is up, so a call started from the talk card keeps the same window.
         val cardLayer = FrameLayout(this)
-        cardGlass = FrameLayout(this).frosted(30f, 0x8C10162A.toInt()).apply {
+        cardGlass = FrameLayout(this).frosted(22f, WIDGET_GLASS_TINT).apply {
             visibility = View.GONE
         }
         cardLayer.place(cardGlass, glassX, glassY, glassW, glassH)
@@ -2441,7 +2453,8 @@ new MutationObserver(sweep).observe(document,{childList:true,subtree:true});
         st.callFace?.let { face ->
             // A held call stays on screen while the owner talks to Muse.
             if (st.effectiveStage != ScreenStage.STANDBY && !st.phoneHeld || face is CallFace.Ringing && ringDismissed) return null
-            return CallLook.of(face, SystemClock.elapsedRealtime(), st.hardwareMicMuted, st.phoneHeld, st.callRecording) { id, args -> getString(id, *args) }
+            return CallLook.of(face, SystemClock.elapsedRealtime(), st.hardwareMicMuted, st.phoneHeld, st.callRecording,
+                recordingAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) { id, args -> getString(id, *args) }
         }
         val connecting = !st.museCalling && st.museConnecting
         if (!st.museCalling && !connecting) return null
@@ -2691,7 +2704,7 @@ new MutationObserver(sweep).observe(document,{childList:true,subtree:true});
         if (shown.isEmpty() || room.width <= 0 || room.height <= 0) return
         glassAtMs = now
         val look = room.lookKey
-        val sw = 96
+        val sw = 512
         val sh = (sw * room.height / room.width).coerceAtLeast(2)
         val origin = IntArray(2).also { room.getLocationOnScreen(it) }
         val at = IntArray(2)
@@ -2704,8 +2717,8 @@ new MutationObserver(sweep).observe(document,{childList:true,subtree:true});
             if (key != null && key == g.key && g.image.drawable != null) continue
             val snap = small ?: room.snapshot(sw, sh)?.also { small = it } ?: return
             val part = Bitmap.createBitmap(snap, box.left, box.top, box.width, box.height)
-            // Down to a few pixels; the FIT_XY image view scales it back up with bilinear smoothing.
-            g.image.setImageBitmap(Bitmap.createScaledBitmap(part, (box.width / 3).coerceAtLeast(2), (box.height / 3).coerceAtLeast(2), true))
+            // Soften the scene gently; shrinking to only a few pixels makes the glass look blocky.
+            g.image.setImageBitmap(Bitmap.createScaledBitmap(part, (box.width / 2).coerceAtLeast(2), (box.height / 2).coerceAtLeast(2), true))
             if (part !== snap) part.recycle()
             g.key = key
         }
@@ -3711,7 +3724,9 @@ new MutationObserver(sweep).observe(document,{childList:true,subtree:true});
                 askRecordCalls()
             } else MuseRoomsRuntime.setRecordCalls(false)
         }
-        if (MuseRoomsRuntime.echoPhone != null) row(getString(R.string.settings_row_record_calls)).addView(recordCallsSwitch, 90, 60)
+        if (MuseRoomsRuntime.echoPhone != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            row(getString(R.string.settings_row_record_calls)).addView(recordCallsSwitch, 90, 60)
+        }
         // Which of the iPhone's apps may show their notifications here.
         row(getString(R.string.settings_row_phone_notices)).option(getString(R.string.settings_action_change)) { showPhoneNotices() }
         // What of the iPhone Muse may see: its notifications, calls and contacts.

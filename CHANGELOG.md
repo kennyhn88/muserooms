@@ -2,7 +2,7 @@
 
 All notable changes to this fork are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases are on
-[GitHub Releases](https://github.com/muserooms/android/releases). For every difference from
+[GitHub Releases](https://github.com/kennyhn88/muserooms/releases). For every difference from
 [nuitsjp/echo-muse](https://github.com/nuitsjp/echo-muse), see
 [docs/ja/fork-changes.md](docs/ja/fork-changes.md) (Japanese).
 
@@ -12,6 +12,8 @@ All notable changes to this fork are recorded here. The format follows
   started a new conversation. A tap still does.
 - The line with the track playing no longer lies over that card.
 - A conversation that opens with a long text goes on to its newest line. It could stay at the first one.
+- Android 10 (API 29) support: screen geometry uses the real display metrics below Android 11, and immersive fullscreen uses the legacy system UI flags there.
+- Added a complete Simplified Chinese interface and a 2000×1200 landscape screen-geometry regression test for Huawei Xiaojingling.
 
 ## [0.3.4] - 2026-12-29
 
@@ -455,3 +457,4 @@ The first release of this fork.
   Muse's copy of it and skipped.
 - Closing the settings with the close button left the room's video paused until something else
   redrew the screen; it now plays again at once.
+- Android 10 (API 29) support: screen geometry uses the real display metrics below Android 11, and immersive fullscreen uses the legacy system UI flags there. Call recording is unavailable because its memory-backed output needs Android 11.

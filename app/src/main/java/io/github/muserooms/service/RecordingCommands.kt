@@ -1,6 +1,7 @@
 package io.github.muserooms.service
 
 import android.content.Context
+import android.os.Build
 import io.github.muserooms.muse.protocol.Command
 import io.github.muserooms.muse.protocol.CommandFailure
 import io.github.muserooms.muse.protocol.JsonType
@@ -28,7 +29,11 @@ internal object RecordingCommands {
         ) { params ->
             guard()
             ready(context)
-            RecordAsk.set(params.getBoolean("on"), MuseRoomsRuntime.state.value.recordCalls, MuseRoomsRuntime::setRecordCalls)
+            val on = params.getBoolean("on")
+            if (on && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+                throw CommandFailure("unavailable", "Call recording needs Android 11 or newer on this device.")
+            }
+            RecordAsk.set(on, MuseRoomsRuntime.state.value.recordCalls, MuseRoomsRuntime::setRecordCalls)
         },
     )
 

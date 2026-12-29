@@ -6,13 +6,13 @@ Steps to install and pair MuseRooms, for people who use it. To build it yourself
 
 ## What you need
 
-- An Echo Show 5, 1st or 2nd generation. Unlock it, install Android 11 or later (this fork is tested on LineageOS 18.1), and turn on USB debugging in Developer options. This repository does not cover how to unlock the device. For everything after that, from installing LineageOS to making the device a kiosk, follow the guide in [muserooms/echo](https://github.com/muserooms/echo); it also installs MuseRooms.
+- A device running Android 10 (API 29) or later, with Bluetooth LE and a microphone. This branch targets Huawei Xiaojingling at 2000×1200 in landscape; set that display mode in the device's system settings before starting the app. MuseRooms reads the screen size but does not change Android's display mode. For an Echo Show 5, 1st or 2nd generation, unlock it and turn on USB debugging in Developer options; this repository does not cover unlocking. For the Echo Show setup, follow [muserooms/echo](https://github.com/muserooms/echo), which also installs MuseRooms.
 - A computer that can run `adb` (Android SDK Platform-Tools).
 - A Muse account and the Muse app on your phone.
 
 ## Install the APK (recommended)
 
-We recommend installing the signed APK from [GitHub Releases](https://github.com/muserooms/android/releases). GitHub Actions builds and signs the release APK.
+We recommend installing the signed APK from [GitHub Releases](https://github.com/kennyhn88/muserooms/releases). GitHub Actions builds and signs the release APK.
 
 1. Download `muse-rooms-vX.Y.Z.apk` and `SHA256SUMS` for the version you want into the same folder.
 2. Check that the file is not broken. If it prints `OK`, the file is fine.

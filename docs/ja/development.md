@@ -7,8 +7,8 @@ MuseRoomsを自分でビルドしたり、変更したりする人に向けた�
 Git、JDK 17以降、Android SDK（`platforms;android-35`）が必要です。`ANDROID_HOME`を設定するか、`local.properties`に`sdk.dir=<場所>`と書いてください。SDKのネイティブライブラリはビルド済みのものをJitPackから取得するので、NDKは不要です。
 
 ```sh
-git clone https://github.com/muserooms/android.git
-cd android
+git clone https://github.com/kennyhn88/muserooms.git
+cd muserooms
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
 adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
@@ -37,7 +37,7 @@ Metaの音（`res/raw/earcon_*.wav`）とMuseのロゴ（`res/drawable/ic_wave.p
 
 ## 表示言語
 
-アプリの表示言語は端末の言語に従います。標準は英語（`res/values/strings.xml`）で、翻訳のない言語の端末では英語で表示します。日本語は`res/values-ja/strings.xml`にあります。
+アプリの表示言語は端末の言語に従います。英語（`res/values/strings.xml`）は翻訳がない場合の表示です。日本語は`res/values-ja/strings.xml`、簡体字中国語は`res/values-zh-rCN/strings.xml`にあります。
 
 言語を追加するときは、`res/values/strings.xml`を`res/values-<言語>/strings.xml`にコピーし、`translatable="false"`の付いた項目を除いて翻訳します。Android 13以降の「アプリの言語」の設定には、追加した言語が自動で表示されます。
 
@@ -95,4 +95,4 @@ READMEのスクリーンショットは、`ACTION_PREVIEW_UI`の`clock`、`now_p
 
 署名の鍵は、リポジトリのSecretsの`RELEASE_KEYSTORE_BASE64`（キーストアをBase64でエンコードしたもの）と`RELEASE_KEY_PASSWORD`に入れています。ビルドは、そのキーストアにある1つの鍵で署名します。鍵はリポジトリに入れません。鍵をなくすと、次のリリースを上書きインストールできなくなるので、管理する人が保管しておきます。アプリの自動アップデートも、署名の証明書が同じAPKしか入れません。鍵を変えると、配布済みの端末には自動で届かなくなります。
 
-アプリが新しいバージョンを探すリポジトリは、`app/build.gradle.kts`の`UPDATE_REPOSITORY`（`muserooms/android`）です。フォークして自分で配るときは、ここを変えます。
+アプリが新しいバージョンを探すリポジトリは、`app/build.gradle.kts`の`UPDATE_REPOSITORY`（`kennyhn88/muserooms`）です。フォークして自分で配るときは、ここを変えます。

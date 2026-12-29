@@ -47,6 +47,7 @@
     <string name="status_waiting_auth_refresh">認証の更新を待っています</string>
     <string name="status_waiting_vm">VMの取得を待っています</string>
     <string name="ble_starting">BLEのアドバタイズを開始しています…</string>
+    <string name="ble_pairing_waiting">BLEペアリング待機中（スマホの Muse アプリから追加してください）</string>
     <string name="ble_start_error">BLEを開始できません：<xliff:g id="reason" example="2">%1$s</xliff:g></string>
     <string name="error_end_call_pending">通話の終了を確認できないため、「Hey Muse」の待ち受けを停止しています</string>
     <string name="error_mic_permission">マイクの権限が許可されていません</string>

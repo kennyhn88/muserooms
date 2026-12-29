@@ -1,6 +1,6 @@
 # フォーク元からの変更
 
-このリポジトリ（[muserooms/android](https://github.com/muserooms/android)）は、[nuitsjp/echo-muse](https://github.com/nuitsjp/echo-muse)のフォークです。
+このリポジトリ（[kennyhn88/muserooms](https://github.com/kennyhn88/muserooms)）は、[nuitsjp/echo-muse](https://github.com/nuitsjp/echo-muse)のフォークです。
 
 作業用のブランチは`main`です。フォーク元の`main`は、ブランチ`upstream`にそのまま置いています。フォーク元の`main`はPR #43（コミット`a64acb5`）までマージ済みです。フォーク元でまだマージされていないPR #39（v0.3.0候補のアプリ側）も取り込んでいます。差分の全体は`git diff upstream main`で確認できます。
 
@@ -10,11 +10,12 @@
 
 | 内容 | 場所 |
 | --- | --- |
-| LineageOS 18.1を入れたEcho Show 5の第1世代（`checkers`）で使う。フォーク元は第2世代（`cronos`）向け | README |
-| キオスク。アプリをデバイスオーナーにすると、画面をこのアプリに固定する。デバイスオーナーとして登録するクラス`io.github.muserooms.kiosk.KioskAdminReceiver`は、名前を変えると登録が外れるので変えない | `kiosk/Kiosk.kt`、`res/xml/kiosk_device_admin.xml` |
+| LineageOS 18.1を入れたEcho Show 5の第1世代（`checkers`）と、2000×1200画面のHuawei Xiaojinglingで使う。フォーク元は第2世代（`cronos`）向け | README |
+| キオスク。アプリをデバイスオーナーにすると、画面をこのアプリに固定する。デバイスオーナーとして登録するクラス`io.github.muserooms.kiosk.KioskAdminReceiver`は、登録が外れないよう名前を変えない | `kiosk/Kiosk.kt`、`res/xml/kiosk_device_admin.xml` |
 | システムバーの高さを0にして消すオーバーレイ | [muserooms/echo](https://github.com/muserooms/echo) `overlays/nobars/` |
 | 本体上部のマイクのボタンのキーレイアウト | [muserooms/echo](https://github.com/muserooms/echo) `scripts/gpio-privacy-button.kl` |
 | 画面の配置と、Museに作らせる部屋の動画・ウィジェットのサイズを、端末の画面サイズから計算する。960×480では以前と同じ | `screen/ScreenGeometry.kt`、`screen/DisplayGeometry.kt` |
+| Android 10（API 29）対応。API 29用の画面サイズ取得と没入表示の代替処理、簡体字中国語の文字列、横向き2000×1200の画面サイズテスト。通話録音はメモリ上の出力にAndroid 11が必要なため、API 29では使えない | `screen/DisplayGeometry.kt`、`ui/MainActivity.kt`、`res/values-zh-rCN/strings.xml` |
 
 ## 待機画面とアバターの部屋
 

@@ -1,6 +1,8 @@
 package io.github.muserooms.screen
 
 import android.content.Context
+import android.os.Build
+import android.util.DisplayMetrics
 import android.view.WindowManager
 
 /**
@@ -10,9 +12,21 @@ import android.view.WindowManager
  */
 fun readScreenGeometry(context: Context): ScreenGeometry {
     val read = runCatching {
-        val bounds = context.getSystemService(WindowManager::class.java)?.maximumWindowMetrics?.bounds
-        if (bounds == null || bounds.width() <= 0 || bounds.height() <= 0) null
-        else ScreenGeometry.landscape(bounds.width(), bounds.height(), context.resources.displayMetrics.density)
+        val windowManager = context.getSystemService(WindowManager::class.java)
+        val size = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            windowManager?.maximumWindowMetrics?.bounds?.let { it.width() to it.height() }
+        } else {
+            val display = windowManager?.defaultDisplay
+            if (display == null) null else {
+                val metrics = DisplayMetrics()
+                @Suppress("DEPRECATION")
+                display.getRealMetrics(metrics)
+                metrics.widthPixels to metrics.heightPixels
+            }
+        }
+        size?.takeIf { (width, height) -> width > 0 && height > 0 }?.let { (width, height) ->
+            ScreenGeometry.landscape(width, height, context.resources.displayMetrics.density)
+        }
     }.getOrNull()
     if (read != null) ScreenGeometry.current = read
     return ScreenGeometry.current

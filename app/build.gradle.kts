@@ -17,13 +17,13 @@ android {
     defaultConfig {
         // The installed app keeps its original ID so updates keep its data and device-owner status.
         applicationId = "io.github.muserooms"
-        minSdk = 30
+        minSdk = 29
         targetSdk = 34
         versionCode = 11
         versionName = "0.3.4"
         buildConfigField("String", "MUSE_GADGET_SDK_VERSION", "\"$museGadgetSdkVersion\"")
         // Where the app looks for new versions (GitHub Releases).
-        buildConfigField("String", "UPDATE_REPOSITORY", "\"muserooms/android\"")
+        buildConfigField("String", "UPDATE_REPOSITORY", "\"kennyhn88/muserooms\"")
         buildConfigField("String", "BUILD_DATE", "\"$commitDate\"")
     }
 
@@ -102,12 +102,16 @@ abstract class WhatsNewResources : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val japanese: RegularFileProperty
 
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val simplifiedChinese: RegularFileProperty
+
     @get:OutputDirectory
     abstract val output: DirectoryProperty
 
     @TaskAction
     fun run() {
-        mapOf("raw" to english, "raw-ja" to japanese).forEach { (folder, page) ->
+        mapOf("raw" to english, "raw-ja" to japanese, "raw-zh-rCN" to simplifiedChinese).forEach { (folder, page) ->
             page.get().asFile.copyTo(output.file("$folder/whats_new.md").get().asFile, overwrite = true)
         }
     }
@@ -118,6 +122,7 @@ androidComponents {
         val task = tasks.register<WhatsNewResources>("whatsNew${variant.name.replaceFirstChar(Char::uppercase)}") {
             english.set(rootProject.file("docs/whats-new.md"))
             japanese.set(rootProject.file("docs/ja/whats-new.md"))
+            simplifiedChinese.set(rootProject.file("docs/zh-rCN/whats-new.md"))
         }
         variant.sources.res?.addGeneratedSourceDirectory(task, WhatsNewResources::output)
     }

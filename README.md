@@ -25,7 +25,7 @@ The time, track, conversation, notifications and caller in these screenshots are
 | Make it a machine only for Muse | [Make it a kiosk](https://github.com/muserooms/echo/blob/main/docs/kiosk.md) |
 | Move to a new version | [Update](https://github.com/muserooms/echo/blob/main/docs/update.md) |
 
-If the device already runs Android 11 or later and you only need the app, get the signed APK from [GitHub Releases](https://github.com/muserooms/android/releases) and follow [docs/install.md](docs/install.md). The app is tuned best for a 960x480 screen, and is tested on an Echo Show 5, 1st generation, running LineageOS 18.1.
+If the device already runs Android 10 or later and you only need the app, get the signed APK from [GitHub Releases](https://github.com/kennyhn88/muserooms/releases) and follow [docs/install.md](docs/install.md). This branch includes a Simplified Chinese interface and targets Huawei Xiaojingling at 2000×1200 in landscape. MuseRooms reads the screen size Android reports; set the display mode in the device's system settings, because the app does not change it.
 
 ## What it does
 

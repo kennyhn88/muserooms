@@ -9,8 +9,8 @@ This page is for people who build or change MuseRooms themselves. If you only wa
 You need Git, JDK 17 or later, and the Android SDK (`platforms;android-35`). Set `ANDROID_HOME`, or write `sdk.dir=<path>` in `local.properties`. The SDK's native libraries are taken prebuilt from JitPack, so you do not need the NDK.
 
 ```sh
-git clone https://github.com/muserooms/android.git
-cd android
+git clone https://github.com/kennyhn88/muserooms.git
+cd muserooms
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
 adb shell appops set io.github.muserooms SYSTEM_ALERT_WINDOW allow
@@ -39,7 +39,7 @@ The device side (the kiosk setup script, the system overlays, and the scripts fo
 
 ## Languages
 
-The app's display language follows the device's language. English (`res/values/strings.xml`) is the default, shown for every language without a translation. Japanese is in `res/values-ja/strings.xml`.
+The app's display language follows the device's language. English (`res/values/strings.xml`) is the fallback. Japanese is in `res/values-ja/strings.xml`, and Simplified Chinese is in `res/values-zh-rCN/strings.xml`.
 
 To add a language, copy `res/values/strings.xml` to `res/values-<language>/strings.xml`, leave out the entries marked `translatable="false"`, and translate the rest. The app language setting in Android 13 and later picks the new language up by itself.
 
@@ -97,4 +97,4 @@ What the person making the release does:
 
 The signing key is in the repository's Secrets: `RELEASE_KEYSTORE_BASE64` (the keystore, Base64-encoded) and `RELEASE_KEY_PASSWORD`. The build signs with the only key in that keystore. The key is never put in the repository. If the key is lost, the next release cannot be installed over the current one, so the person who manages it keeps it safe. The app's automatic update also installs only an APK signed with the same certificate. If the key changes, devices already out there stop getting updates by themselves.
 
-The repository where the app looks for new versions is `UPDATE_REPOSITORY` in `app/build.gradle.kts` (`muserooms/android`). Change it if you fork the app and ship it yourself.
+The repository where the app looks for new versions is `UPDATE_REPOSITORY` in `app/build.gradle.kts` (`kennyhn88/muserooms`). Change it if you fork the app and ship it yourself.

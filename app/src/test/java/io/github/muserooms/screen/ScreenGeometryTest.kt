@@ -54,7 +54,21 @@ class ScreenGeometryTest {
         assertEquals(2f, g.density)
     }
 
-    private val screens = listOf(960 to 480, 1280 to 800, 1024 to 600, 1920 to 1080, 2400 to 1080, 1024 to 768)
+    private val screens = listOf(960 to 480, 1280 to 800, 1024 to 600, 1920 to 1080, 2400 to 1080, 1024 to 768, 2000 to 1200)
+
+    @Test fun huaweiXiaojingling2000x1200UsesItsReportedScreenShape() {
+        val g = ScreenGeometry(2000, 1200)
+        assertEquals(2.0833333f, g.scale, 1e-6f)
+        assertEquals(960, g.designW)
+        assertEquals(576, g.designH)
+        assertEquals(448, g.paneW)
+        assertEquals(3000, g.sceneW)
+        assertEquals(1200, g.sceneH)
+        assertEquals("2.5:1", g.sceneRatioText)
+        assertEquals(448 to 280, g.widgetCss(false))
+        assertEquals(933 to 583, g.widgetPx(false))
+        assertEquals(933 to 750, g.widgetPx(true))
+    }
 
     @Test fun everythingFitsOnEachScreen() {
         for ((w, h) in screens) {

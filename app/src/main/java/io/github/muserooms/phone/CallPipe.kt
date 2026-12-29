@@ -2,6 +2,7 @@ package io.github.muserooms.phone
 
 import android.net.LocalSocket
 import android.net.LocalSocketAddress
+import android.os.Build
 import android.os.Process
 import android.system.ErrnoException
 import android.system.Os
@@ -34,7 +35,9 @@ internal class CallAudioSocket : CallPipe {
             socket.connect(LocalSocketAddress(NAME, LocalSocketAddress.Namespace.RESERVED))
             // Our voice goes only to the system's service.
             if (socket.peerCredentials.uid != Process.SYSTEM_UID) throw IOException("not the system's callaudio")
-            Os.fcntlInt(fd, OsConstants.F_SETFL, OsConstants.O_NONBLOCK)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Os.fcntlInt(fd, OsConstants.F_SETFL, OsConstants.O_NONBLOCK)
+            }
         } catch (e: Exception) {
             close()
             throw e as? IOException ?: IOException(e)
@@ -44,7 +47,9 @@ internal class CallAudioSocket : CallPipe {
     override fun read(): ShortArray? = try {
         val ready = StructPollfd().also { it.fd = fd; it.events = OsConstants.POLLIN.toShort() }
         val bytes = ByteArray(MAX_BLOCK_BYTES)
-        val count = if (Os.poll(arrayOf(ready), READ_WAIT_MS) > 0) Os.read(fd, bytes, 0, bytes.size) else 0
+        val pollResult = Os.poll(arrayOf(ready), READ_WAIT_MS)
+        val readable = pollResult > 0 && (ready.revents.toInt() and OsConstants.POLLIN) != 0
+        val count = if (readable) Os.read(fd, bytes, 0, bytes.size) else 0
         if (count <= 0) null
         else ShortArray(count / 2).also { ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(it) }
     } catch (_: Exception) {
@@ -55,6 +60,8 @@ internal class CallAudioSocket : CallPipe {
         if (samples.isEmpty()) return
         val bytes = ByteBuffer.allocate(samples.size * 2).order(ByteOrder.LITTLE_ENDIAN)
         bytes.asShortBuffer().put(samples)
+        val ready = StructPollfd().also { it.fd = fd; it.events = OsConstants.POLLOUT.toShort() }
+        if (Os.poll(arrayOf(ready), 0) <= 0 || (ready.revents.toInt() and OsConstants.POLLOUT) == 0) return
         try {
             Os.write(fd, bytes.array(), 0, bytes.capacity())
         } catch (_: ErrnoException) {

@@ -8,7 +8,7 @@ In MuseRooms, each device is a room. On the standby screen, your avatar is in a 
 
 ## How the room shows
 
-The room is one wide picture, 1440x480 (3:1). The Echo Show 5 screen is 960x480, so it shows the middle part, and the rest continues to the left and right.
+The room is one wide picture. Its height matches the screen and its width is 1.5 times the screen width. On a 960×480 screen it is 1440×480; on a 2000×1200 screen it is 3000×1200. The display shows the middle part, and the rest continues to the left and right.
 
 | Where | What you see |
 | --- | --- |
@@ -27,7 +27,7 @@ Until Muse makes a room, an empty white room shows, with your avatar in a circle
 
 ![The empty room](images/empty-room-base-1440x480.png)
 
-Muse also gets this empty room as a rough guide for where the walls and floor go. Muse can furnish, color and light the room as you like. On a screen that is not 960x480, there is no empty room to start from, and Muse designs the room freely.
+Muse also gets this empty room as a rough guide for where the walls and floor go. Muse can furnish, color and light the room as you like. The empty-room reference is only available at 960×480; at other screen sizes, Muse designs the room freely.
 
 ## Have Muse make it
 

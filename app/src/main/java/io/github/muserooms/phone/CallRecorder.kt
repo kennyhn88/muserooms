@@ -4,6 +4,7 @@ import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.MediaMuxer
+import android.os.Build
 import android.system.Os
 import android.system.OsConstants
 import java.io.FileDescriptor
@@ -31,6 +32,12 @@ internal class CallRecorder(
 
     init {
         thread(name = "call-tape") {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+                log("call recording needs Android 11 or newer")
+                broken = true
+                if (!closed) onLost()
+                return@thread
+            }
             try { write() } catch (e: Exception) {
                 log("the call is not recorded: ${e.message}")
                 broken = true

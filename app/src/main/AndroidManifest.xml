@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Muse Gadget SDK v0.8.2 declares API 30; its API 30+ calls are version-guarded. -->
+    <uses-sdk tools:overrideLibrary="io.github.muserooms.muse.core,io.github.muserooms.muse.mediartc,io.github.muserooms.muse.wakeword" />
+
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />

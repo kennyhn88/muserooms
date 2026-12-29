@@ -2,7 +2,7 @@
 
 [日本語](ja/fork-changes.md)
 
-This repository ([muserooms/android](https://github.com/muserooms/android)) is a fork of [nuitsjp/echo-muse](https://github.com/nuitsjp/echo-muse).
+This repository ([kennyhn88/muserooms](https://github.com/kennyhn88/muserooms)) is a fork of [nuitsjp/echo-muse](https://github.com/nuitsjp/echo-muse).
 
 The working branch is `main`. The branch `upstream` holds the upstream repository's `main` as it is. The upstream `main` is merged up to PR #43 (commit `a64acb5`). This fork also takes in PR #39 (the app side of the v0.3.0 candidate), which the upstream repository has not merged yet. To see the whole difference, run `git diff upstream main`.
 
@@ -12,11 +12,12 @@ The changes that the upstream repository does not have are listed below by categ
 
 | Change | Location |
 | --- | --- |
-| Runs on an Echo Show 5 1st generation (`checkers`) with LineageOS 18.1. The upstream repository targets the 2nd generation (`cronos`) | README |
-| Kiosk. When the app is the device owner, it locks the screen to this app. The class that is registered as the device owner, `io.github.muserooms.kiosk.KioskAdminReceiver`, must keep its name: renaming it would break the registration | `kiosk/Kiosk.kt`, `res/xml/kiosk_device_admin.xml` |
+| Runs on an Echo Show 5 1st generation (`checkers`) with LineageOS 18.1 and Huawei Xiaojingling at 2000×1200. The upstream repository targets the 2nd generation (`cronos`) | README |
+| Kiosk. When the app is the device owner, it locks the screen to this app. The registered device-owner class, `io.github.muserooms.kiosk.KioskAdminReceiver`, keeps its name so registration does not break | `kiosk/Kiosk.kt`, `res/xml/kiosk_device_admin.xml` |
 | An overlay that hides the system bars by setting their height to 0 | [muserooms/echo](https://github.com/muserooms/echo) `overlays/nobars/` |
 | A key layout for the microphone button on top of the device | [muserooms/echo](https://github.com/muserooms/echo) `scripts/gpio-privacy-button.kl` |
 | The app calculates the screen layout, and the size of the room videos and widgets that Muse makes, from the device's screen size. At 960×480 the result is the same as before | `screen/ScreenGeometry.kt`, `screen/DisplayGeometry.kt` |
+| Android 10 (API 29) support, including API 29 display-size and immersive-fullscreen fallbacks; Simplified Chinese strings; and a 2000×1200 landscape geometry test. Call recording is unavailable on API 29 because its memory-backed output needs Android 11 | `screen/DisplayGeometry.kt`, `ui/MainActivity.kt`, `res/values-zh-rCN/strings.xml` |
 
 ## Standby screen and the avatar's room
 

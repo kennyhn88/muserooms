@@ -4,13 +4,13 @@ MuseRoomsを使う人に向けた、インストールとペアリングの手�
 
 ## 用意するもの
 
-- Echo Show 5の第1世代か第2世代。アンロックして、Android 11以降（このフォークはLineageOS 18.1で確かめています）を入れ、開発者向けオプションでUSBデバッグをオンにしておきます。アンロックの方法は、このリポジトリでは扱いません。そのあとのLineageOSの導入からキオスクにするまでは、[muserooms/echoの手順](https://github.com/muserooms/echo/blob/main/docs/ja/README.md)で通して行えます。MuseRoomsもその中で入ります。
+- Android 10（API 29）以降、Bluetooth LE、マイクを備えた端末。このブランチはHuawei Xiaojinglingの横向き2000×1200画面を対象にしています。アプリを起動する前に、表示モードを端末のシステム設定で指定してください。MuseRoomsは画面サイズを読み取りますが、Androidの表示モードは変更しません。Echo Show 5の第1世代か第2世代を使う場合は、アンロックして開発者向けオプションでUSBデバッグをオンにしてください。アンロックの方法はこのリポジトリでは扱いません。Echo Showの設定は[muserooms/echoの手順](https://github.com/muserooms/echo/blob/main/docs/ja/README.md)を参照してください。MuseRoomsもその中で入ります。
 - `adb`が使えるパソコン（Android SDK Platform-Tools）。
 - Museのアカウントと、スマホのMuseアプリ。
 
 ## APKで入れる（おすすめ）
 
-[GitHub Releases](https://github.com/muserooms/android/releases)にある、署名済みのAPKで入れることをおすすめします。リリースのAPKは、GitHub Actionsでビルドして署名しています。
+[GitHub Releases](https://github.com/kennyhn88/muserooms/releases)にある、署名済みのAPKで入れることをおすすめします。リリースのAPKは、GitHub Actionsでビルドして署名しています。
 
 1. 使うバージョンの`muse-rooms-vX.Y.Z.apk`と`SHA256SUMS`を、同じフォルダにダウンロードします。
 2. ファイルが壊れていないか確かめます。`OK`と出れば問題ありません。

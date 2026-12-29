@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
@@ -681,7 +682,7 @@ When you enter MuseRooms, and whenever its version above changes, read each guid
             applyPhoneRequired(prefs?.getBoolean("phone_required", address != null) ?: false)
             applyPhone(address, prefs?.getString("phone_name", null))
             applyPhoneAutoConnect(prefs?.getBoolean("phone_auto_connect", false) ?: false)
-            _state.update { it.copy(recordCalls = prefs?.getBoolean("record_calls", false) ?: false) }
+            _state.update { it.copy(recordCalls = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && (prefs?.getBoolean("record_calls", false) ?: false)) }
         }
         BluetoothMusic.start(ctx)
         ensureBackgroundLoops()
@@ -1000,14 +1001,15 @@ When you enter MuseRooms, and whenever its version above changes, read each guid
             talkInPhoneCall()
         }) { Log.i("MuseRoomsCall", it) }
 
-    private fun callTape(): CallTape? = appContext?.let { ctx ->
+    private fun callTape(): CallTape? = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) null else appContext?.let { ctx ->
         CallRecorder(CallSummary.recordings(ctx), { Log.i("MuseRoomsCall", it) }, onLost = { echoPhone?.recording = false })
     }
 
     /** Records every phone call taken here, on this device only. Off until the owner turns it on. */
     fun setRecordCalls(on: Boolean) {
-        callPrefs()?.edit()?.putBoolean("record_calls", on)?.apply()
-        _state.update { it.copy(recordCalls = on) }
+        val enabled = on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+        callPrefs()?.edit()?.putBoolean("record_calls", enabled)?.apply()
+        _state.update { it.copy(recordCalls = enabled) }
     }
 
     /** Sends the recording of a call to the chat that is chosen now. */
@@ -1156,7 +1158,10 @@ When you enter MuseRooms, and whenever its version above changes, read each guid
             context = ctx,
             store = st,
             onStatusUpdate = { msg ->
-                _state.update { it.copy(pairingStatusText = msg) }
+                val status = if (msg == "BLEペアリング待機中（スマホの Muse アプリから追加してください）") {
+                    s(R.string.ble_pairing_waiting, "Waiting for BLE pairing (please add this device in the Muse app on your phone)")
+                } else msg
+                _state.update { it.copy(pairingStatusText = status) }
             },
             onProvisionCommitted = {
                 handleProvisionCommitted()
@@ -2846,4 +2851,3 @@ When you enter MuseRooms, and whenever its version above changes, read each guid
         return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 }
-

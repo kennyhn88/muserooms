@@ -50,6 +50,7 @@
     <string name="status_waiting_auth_refresh">Waiting to refresh auth</string>
     <string name="status_waiting_vm">Waiting for VM</string>
     <string name="ble_starting">Starting BLE advertising…</string>
+    <string name="ble_pairing_waiting">Waiting for BLE pairing (please add this device in the Muse app on your phone)</string>
     <string name="ble_start_error">BLE start error: <xliff:g id="reason" example="2">%1$s</xliff:g></string>
     <string name="error_end_call_pending">Could not confirm that the call ended. Listening for “Hey Muse” is paused</string>
     <string name="error_mic_permission">Microphone permission is not granted</string>

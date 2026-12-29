@@ -41,7 +41,7 @@ class AppUpdaterTest {
     private fun asset(name: String, url: String) = """{"name":"$name","browser_download_url":"$url"}"""
 
     @Test fun releaseAssets() {
-        val base = "https://github.com/muserooms/android/releases/download/v0.1.3/"
+        val base = "https://github.com/kennyhn88/muserooms/releases/download/v0.1.3/"
         val json = """{"tag_name":"v0.1.3","draft":false,"prerelease":false,"published_at":"2026-12-27T15:37:08Z","assets":[
             ${asset("muse-rooms-v0.1.3.apk", base + "muse-rooms-v0.1.3.apk")},${asset("SHA256SUMS", base + "SHA256SUMS")}]}"""
         val r = AppUpdater.parseRelease(json, java.time.ZoneId.of("Asia/Tokyo"))!!

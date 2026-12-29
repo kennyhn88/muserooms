@@ -89,8 +89,8 @@ end event (`user_hangup`, `idle_timeout`, `end_word`, `quick_action`, `remote_st
 
 ## Code and commits
 
-- Code, comments and commit messages are in English. On-screen text has English and Japanese
-  (`res/values-ja/`), changed together, in the standard wording of an app (アクセス, 送信, 確認, 削除). How to write
+- Code, comments and commit messages are in English. On-screen text has English, Japanese
+  (`res/values-ja/`) and Simplified Chinese (`res/values-zh-rCN/`), changed together, in the standard wording of an app (アクセス, 送信, 確認, 削除). How to write
   them is under "Languages" in `docs/development.md`; lint fails on a missing or mismatched text.
 - Add or update unit tests with each change. Run before committing:
 

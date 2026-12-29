@@ -106,7 +106,7 @@ class RoomView @JvmOverloads constructor(
         super.onDetachedFromWindow()
     }
 
-    /** The empty white room, there until Muse makes one; Muse's round frame stands in it. */
+    /** The default room background; Muse's round frame stands there until a scene is made. */
     private val backdrop = ImageView(context).apply {
         setImageResource(R.drawable.room_empty)
         scaleType = ImageView.ScaleType.MATRIX
@@ -143,7 +143,10 @@ class RoomView @JvmOverloads constructor(
         clipToOutline = true
         visibility = View.GONE
     }
-    private val circleStill = ImageView(context).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+    private val circleStill = ImageView(context).apply {
+        setImageResource(R.drawable.default_muse_avatar)
+        scaleType = ImageView.ScaleType.FIT_CENTER
+    }
     private val circleVideo = TextureView(context).apply { isOpaque = false }
     /** Muse's mark, breathing in the ring while the avatar downloads. */
     private val circleMark = ImageView(context).apply {
@@ -446,10 +449,12 @@ class RoomView @JvmOverloads constructor(
         }
     }
 
-    /** The official avatar media, used only until Muse has made a scene. */
+    /** The synced avatar replaces the bundled Jolly image; both are used only until Muse has made a scene. */
     fun setAvatar(still: Bitmap?, clip: File?) {
-        circleStill.setImageBitmap(still)
-        val has = still != null || clip != null
+        if (still == null) circleStill.setImageResource(R.drawable.default_muse_avatar)
+        else circleStill.setImageBitmap(still)
+        // The bundled image is always available, so a newly paired device need not show an empty ring.
+        val has = true
         if (clip == idleClip && has == hasAvatar) return
         idleClip = clip
         hasAvatar = has
@@ -607,13 +612,18 @@ class RoomView @JvmOverloads constructor(
     /**
      * Average brightness of the scene, 0..1, inside a rectangle of the screen given in a
      * [spaceW]x[spaceH] space (the app's design units): by default behind the clock, the top
-     * left 380x180. Null when there is no scene to read (an HTML scene, or the avatar circle).
+     * left 380x180. Null when the scene has no sampleable image, such as an HTML scene.
      */
     fun cornerLuma(left: Int = 0, top: Int = 0, right: Int = 380, bottom: Int = 180, spaceW: Int = 960, spaceH: Int = 480): Float? {
-        // The empty room is white all over.
-        if (scene == null) return if (width != 0 && backdrop.visibility == View.VISIBLE) 0.95f else null
-        if (width == 0) return null
+        if (width == 0 || height == 0) return null
         val small = when {
+            scene == null && backdrop.visibility == View.VISIBLE ->
+                Bitmap.createBitmap(96, 48, Bitmap.Config.ARGB_8888).also {
+                    val c = android.graphics.Canvas(it)
+                    c.scale(96f / width, 48f / height)
+                    backdrop.draw(c)
+                }
+            scene == null -> null
             player != null && playerTarget === video -> video.getBitmap(96, 48)
             picture.visibility == View.VISIBLE && picture.drawable != null ->
                 Bitmap.createBitmap(96, 48, Bitmap.Config.ARGB_8888).also {

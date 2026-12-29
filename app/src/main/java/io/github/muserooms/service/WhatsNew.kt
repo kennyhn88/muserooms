@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 /**
  * What changed in each version, in words for the people who use the app. Written once, in
- * docs/whats-new.md and docs/ja/whats-new.md; the build puts them into the app (see build.gradle.kts).
+ * docs/whats-new.md, docs/ja/whats-new.md and docs/zh-rCN/whats-new.md; the build puts them into the app (see build.gradle.kts).
  */
 internal object WhatsNew {
     /**

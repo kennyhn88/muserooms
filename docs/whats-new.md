@@ -2,6 +2,8 @@
 
 [日本語](ja/whats-new.md)
 
+[简体中文](zh-rCN/whats-new.md)
+
 What changed in MuseRooms, for the people who use it. The same list is under "What's new" in "System" in the settings, and you can ask Muse "What's new?" or "What came with 0.3.0?". Developers find every change in [CHANGELOG.md](../CHANGELOG.md).
 
 ## Next version

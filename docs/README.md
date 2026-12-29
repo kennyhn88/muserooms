@@ -17,11 +17,11 @@ The time, track, conversation, notifications and caller on these screens are sam
 
 ## Devices
 
-The app runs on the Echo Show 5, 1st (`checkers`) and 2nd (`cronos`) generation alike. What matters is whether your device can be unlocked to run Android 11 or later (for example LineageOS) with USB debugging turned on. The app is tuned most for a 960x480 screen. This fork is tested on a 1st generation running LineageOS 18.1; the upstream repository targets the 2nd generation. This repository does not cover how to unlock the device.
+The app's minimum is Android 10 (API 29). This branch includes a Simplified Chinese interface and targets Huawei Xiaojingling at 2000×1200 in landscape. MuseRooms reads the screen size Android reports; set the display mode in the device's system settings, because the app does not change it. The original fork was tested on an Echo Show 5, 1st generation, running LineageOS 18.1; the upstream repository targets the 2nd generation. This repository does not cover how to unlock the Echo Show.
 
 ## Install
 
-We recommend installing the signed APK from [GitHub Releases](https://github.com/muserooms/android/releases).
+We recommend installing the signed APK from [GitHub Releases](https://github.com/kennyhn88/muserooms/releases).
 
 1. Download `muse-rooms-vX.Y.Z.apk` and `SHA256SUMS`, and check the file with `shasum -a 256 -c SHA256SUMS`.
 2. Install it with `adb install -r -g muse-rooms-vX.Y.Z.apk`.

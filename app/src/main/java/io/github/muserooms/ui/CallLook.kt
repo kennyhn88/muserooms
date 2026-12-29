@@ -46,7 +46,8 @@ internal data class CallLook(
          * The phone's call at [now] on its clock. [micOff]: the Echo Show's own mic switch is off.
          * [held]: the call waits while the owner talks to Muse. [recording]: it is being recorded.
          */
-        fun of(face: CallFace, now: Long, micOff: Boolean, held: Boolean = false, recording: Boolean = false, text: (id: Int, args: Array<out Any>) -> String): CallLook {
+        fun of(face: CallFace, now: Long, micOff: Boolean, held: Boolean = false, recording: Boolean = false,
+            recordingAvailable: Boolean = true, text: (id: Int, args: Array<out Any>) -> String): CallLook {
             fun say(id: Int, vararg args: Any) = text(id, args)
             val caller = face.caller
             // The phone's own words for a withheld or unavailable number come as the name.
@@ -71,7 +72,7 @@ internal data class CallLook(
                     val time = length(now - face.since)
                     val sub = if (micOff) say(R.string.call_mic_off, time) else if (face.muted) say(R.string.call_muted, time) else time
                     CallLook(Icon.TALKING, name, sub, listOf(mute(face.muted), MUSE, HANG_UP), number = number,
-                        corners = Corners(record(recording), TO_PHONE))
+                    corners = Corners(if (recordingAvailable) record(recording) else null, TO_PHONE))
                 }
                 is CallFace.Calling ->
                     CallLook(Icon.RINGING, name, say(R.string.call_calling), listOf(HANG_UP), number = number, corners = Corners(end = TO_PHONE))
